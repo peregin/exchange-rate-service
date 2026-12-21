@@ -1,5 +1,5 @@
 # Builder layer
-FROM alpine:3.20 AS builder
+FROM alpine:3.25 AS builder
 
 # Create upp user and setup Rust
 ENV RUST_VERSION=1.95.0 \
@@ -31,7 +31,7 @@ RUN cargo build --release && \
 ####################################################################################################
 ## Final image (Alpine)
 ####################################################################################################
-FROM alpine:3.20
+FROM alpine:3.25
 
 # Minimal runtime deps
 RUN apk --no-cache add ca-certificates && \
